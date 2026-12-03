@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,7 +10,8 @@
 </head>
 
 <body>
-    <? require_once 'data.php';?>
+    <?php require_once 'data.php'; ?>
+    <?php require_once 'functions.php'; ?>
    
 
 
@@ -79,14 +79,6 @@
             <h2>Our Popular Courses</h2>
 
             <ul class="courses">
-                <?php
-                $Courses = array_filter(
-                    $Courses, fn($course) => $course["category"]["Level"] === "Beginner");
-                    ?>
-   
-                 
-
-
                 <?php foreach ($Courses as $course): ?>
                 <li>
                     <article class="course">
@@ -98,6 +90,35 @@
                 </li>
                 <?php endforeach; ?>
             </ul>
+
+            <h2>Beginner Courses</h2>
+
+            <?php $beginnerCourses = getCoursesByLevel($Courses, "Beginner"); ?>
+            <ul class="courses">
+                <?php foreach ($beginnerCourses as $course): ?>
+                <li>
+                    <article class="course">
+                        <img src='<?= $course["image"] ?>'alt='<?= $course["alt"] ?>'>
+                        <h3><?= $course["title"] ?></h3>
+                        <p><?= $course["description"] ?></p>
+                        <span><?= $course["category"]["Level"] ?></span>
+                    </article>
+                </li>
+                <?php endforeach; ?>
+            </ul>
+
+            <h2>Course at a glance</h2>
+
+            <?php $courseSummaries = getCourseSummaries($Courses); ?>
+            <ul>
+                <?php foreach ($courseSummaries as $summary): ?>
+                <li><?= $summary ?></li>
+                <?php endforeach; ?>
+            </ul>
+
+            <?php $totalWeeks = getTotalWeeks($Courses); ?>
+            <p>Total study time: <?= formatDuration($totalWeeks) ?></p>
+
         </section>
 
 

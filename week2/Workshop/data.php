@@ -24,9 +24,5 @@
     ],
     ];
 
-    $Courses = array_filter(
-    $Courses, fn($course) => $course["category"]["Level"] === "Beginner");
-?>
-
 
 
